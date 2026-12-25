@@ -2,7 +2,8 @@
 FROM node:24-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+# Scripts executes un par un : evite l erreur ETXTBSY d esbuild
+RUN npm ci --foreground-scripts
 COPY . .
 RUN npm run build
 
