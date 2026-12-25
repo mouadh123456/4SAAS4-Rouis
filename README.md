@@ -1,32 +1,26 @@
-# DevOps-AppGestionDesProjets
+# Gestion de projets
 
-Ce dépôt contient un projet **Spring Boot** (backend) et **Angular** (frontend) utilisé dans le cadre du module **DevOps**.  
-Il sert de support pratique pour mettre en œuvre un pipeline Jenkins basé sur l'intégration continue (CI) et la livraison continue (CD).
-
-L'objectif principal est de permettre aux étudiants de :
-- Configurer un pipeline **SCM** (Source Code Management) avec Jenkins
-- Automatiser le **build** du projet (Maven + npm)
-- Exécuter des **tests unitaires** (si disponibles)
-- Générer un **livrable** déployable
+Application de gestion d'entreprises, d'équipes et de projets, avec une API **Spring Boot** et une interface **Angular**.  
+Un pipeline Jenkins compile, teste, analyse et déploie l'application à chaque changement.
 
 ---
 
 ## 📁 Structure du projet
 
 ```
-DevOps-AppGestionDesProjets/
+gestion-projets/
 ├── backend/          # API REST Spring Boot (Java 17, Maven)
 │   ├── src/
-│   │   └── main/java/tn/esprit/backend/
+│   │   └── main/java/tn/gestionprojets/backend/
 │   │       ├── entity/
-│   │       ��── repository/
+│   │       ├── repository/
 │   │       ├── service/
 │   │       └── controller/
 │   └── pom.xml
 ├── frontend/         # Application Angular 22 (Node.js, npm)
 │   ├── src/
 │   │   └── app/
-│   │       ��── models/
+│   │       ├── models/
 │   │       ├── services/
 │   │       ├── components/
 │   │       └── pages/
@@ -149,7 +143,7 @@ L'application s'ouvre automatiquement sur **http://localhost:4200**
 | Méthode | URL | Description |
 |---|---|---|
 | GET | `/projet-detaille/all` | Lister tous les projets détaillés |
-| GET | `/projet-detaille/get/{id}` | Obtenir un projet d��taillé par ID |
+| GET | `/projet-detaille/get/{id}` | Obtenir un projet détaillé par ID |
 | POST | `/projet-detaille/add` | Ajouter un projet détaillé |
 | PUT | `/projet-detaille/update` | Modifier un projet détaillé |
 | DELETE | `/projet-detaille/delete/{id}` | Supprimer un projet détaillé |
@@ -159,50 +153,10 @@ L'application s'ouvre automatiquement sur **http://localhost:4200**
 
 ## 🔧 Intégration Jenkins (CI/CD)
 
-Ce projet est conçu pour être intégré dans un pipeline Jenkins. Un `Jenkinsfile` peut être ajouté à la racine du dépôt pour automatiser les étapes suivantes :
+Le `Jenkinsfile` à la racine du dépôt enchaîne ces étapes :
 
 ```
-Checkout SCM → Build Backend (mvn) → Tests → Build Frontend (npm) → Archive Artifacts
-```
-
-Exemple de pipeline :
-
-```groovy
-pipeline {
-    agent any
-    stages {
-        stage('Checkout') {
-            steps { checkout scm }
-        }
-        stage('Build Backend') {
-            steps {
-                dir('backend') {
-                    sh 'mvn clean package -DskipTests'
-                }
-            }
-        }
-        stage('Test Backend') {
-            steps {
-                dir('backend') {
-                    sh 'mvn test'
-                }
-            }
-        }
-        stage('Build Frontend') {
-            steps {
-                dir('frontend') {
-                    sh 'npm install'
-                    sh 'npm run build'
-                }
-            }
-        }
-        stage('Archive') {
-            steps {
-                archiveArtifacts artifacts: 'backend/target/*.jar', fingerprint: true
-            }
-        }
-    }
-}
+Checkout → Compile → Tests unitaires → Analyse SonarQube → Package → Images Docker → Docker Hub → Docker Compose → Kubernetes
 ```
 
 ---
@@ -220,16 +174,11 @@ pipeline {
 | Build backend | Apache Maven |
 | Build frontend | npm / Angular CLI |
 | CI/CD | Jenkins |
-| Conteneurisation | Docker *(à venir)* |
+| Conteneurisation | Docker, Docker Compose, Kubernetes |
 
 ---
 
-## 👤 Auteur
-
-**ESPRIT — UP ASI**  
----
-
-## 🔄 Chaîne DevOps (4SAAS4)
+## 🔄 Chaîne DevOps
 
 `git push` → Jenkins → Maven et tests → SonarQube → images Docker → Docker Hub → Docker Compose et Kubernetes
 
@@ -248,3 +197,10 @@ pipeline {
 - `docker-compose.sonar.yml` : SonarQube
 - `k8s/` : déploiement Kubernetes
 - `scripts/install-vm.sh` : installation des outils sur Ubuntu
+
+---
+
+## 👤 Auteurs
+
+- Chaîne DevOps : Mouadh Rouis
+- Application de départ : [Alaa RAMI](https://github.com/Alaa-Rami/DevOps-AppGestionDesProjets)

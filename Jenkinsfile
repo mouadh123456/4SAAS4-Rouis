@@ -9,8 +9,8 @@ pipeline {
     environment {
         // Jenkins tourne avec Java 21, le projet se compile avec Java 17
         JAVA_HOME  = '/usr/lib/jvm/java-17-openjdk-amd64'
-        IMAGE_NAME = 'mouadhrouis-4saas4-gestionprojets'
-        FRONT_NAME = 'mouadhrouis-4saas4-gestionprojets-frontend'
+        IMAGE_NAME = 'gestionprojets-backend'
+        FRONT_NAME = 'gestionprojets-frontend'
         IMAGE_TAG  = "${BUILD_NUMBER}"
         // Credentials a creer dans Jenkins :
         //   dockerhub   (Username with password : login + access token Docker Hub)

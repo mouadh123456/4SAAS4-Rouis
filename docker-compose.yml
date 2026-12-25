@@ -16,7 +16,7 @@ services:
       retries: 30
 
   backend:
-    image: ${DOCKERHUB_USER:-local}/mouadhrouis-4saas4-gestionprojets:${IMAGE_TAG:-latest}
+    image: ${DOCKERHUB_USER:-local}/gestionprojets-backend:${IMAGE_TAG:-latest}
     restart: unless-stopped
     build: ./backend
     environment:
@@ -30,7 +30,7 @@ services:
         condition: service_healthy
 
   frontend:
-    image: ${DOCKERHUB_USER:-local}/mouadhrouis-4saas4-gestionprojets-frontend:${IMAGE_TAG:-latest}
+    image: ${DOCKERHUB_USER:-local}/gestionprojets-frontend:${IMAGE_TAG:-latest}
     restart: unless-stopped
     build: ./frontend
     ports:

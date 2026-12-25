@@ -1,7 +1,7 @@
 {
   "name": "frontend",
   "version": "0.0.0",
-  "author": "Alaa RAMI <Alaa.RAMI@esprit.tn>",
+  "author": "Alaa RAMI",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

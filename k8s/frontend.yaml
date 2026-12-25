@@ -12,7 +12,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: DOCKERHUB_USER/mouadhrouis-4saas4-gestionprojets-frontend:IMAGE_TAG
+          image: DOCKERHUB_USER/gestionprojets-frontend:IMAGE_TAG
           ports:
             - containerPort: 80
           readinessProbe:

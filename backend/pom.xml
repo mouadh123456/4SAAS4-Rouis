@@ -8,7 +8,7 @@
         <version>4.1.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>tn.esprit</groupId>
+    <groupId>tn.gestionprojets</groupId>
     <artifactId>backend</artifactId>
     <version>1.0.0</version>
     <name>backend</name>
@@ -20,8 +20,6 @@
     <developers>
         <developer>
             <name>Alaa RAMI</name>
-            <email>Alaa.RAMI@esprit.tn</email>
-            <organization>ESPRIT</organization>
         </developer>
     </developers>
     <scm>
