@@ -3,6 +3,7 @@ name: gestionprojets
 services:
   mysql:
     image: mysql:8.4
+    restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
       MYSQL_DATABASE: test_db
@@ -16,6 +17,7 @@ services:
 
   backend:
     image: ${DOCKERHUB_USER:-local}/mouadhrouis-4saas4-gestionprojets:${IMAGE_TAG:-latest}
+    restart: unless-stopped
     build: ./backend
     environment:
       DB_URL: jdbc:mysql://mysql:3306/test_db
@@ -29,6 +31,7 @@ services:
 
   prometheus:
     image: prom/prometheus:v3.5.0
+    restart: unless-stopped
     volumes:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
     ports:
@@ -36,13 +39,14 @@ services:
 
   grafana:
     image: grafana/grafana:12.1.1
+    restart: unless-stopped
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
     volumes:
       - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
       - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
     ports:
-      - "${GRAFANA_PORT:-3000}:3000"
+      - "${GRAFANA_PORT:-3001}:3000"
     depends_on:
       - prometheus
 
