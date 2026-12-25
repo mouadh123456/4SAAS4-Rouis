@@ -5,6 +5,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import tn.gestionprojets.backend.dto.EntrepriseRequest;
 import tn.gestionprojets.backend.entity.Entreprise;
 import tn.gestionprojets.backend.repository.EntrepriseRepository;
 import tn.gestionprojets.backend.service.impl.EntrepriseServiceImpl;
@@ -26,10 +27,12 @@ class EntrepriseServiceImplTest {
 
     @Test
     void addEntrepriseEnregistreEtRetourneLEntreprise() {
-        Entreprise entreprise = Entreprise.builder().nom("Exemple SARL").adresse("Ariana").build();
-        when(entrepriseRepository.save(entreprise)).thenReturn(entreprise);
+        when(entrepriseRepository.save(any(Entreprise.class))).thenAnswer(i -> i.getArgument(0));
 
-        assertEquals("Exemple SARL", entrepriseService.addEntreprise(entreprise).getNom());
+        Entreprise entreprise = entrepriseService.addEntreprise(new EntrepriseRequest(null, "Exemple SARL", "Ariana"));
+
+        assertEquals("Exemple SARL", entreprise.getNom());
+        assertEquals("Ariana", entreprise.getAdresse());
         verify(entrepriseRepository).save(entreprise);
     }
 

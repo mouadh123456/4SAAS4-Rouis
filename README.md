@@ -12,7 +12,9 @@ gestion-projets/
 ├── backend/          # API REST Spring Boot (Java 17, Maven)
 │   ├── src/
 │   │   └── main/java/tn/gestionprojets/backend/
+│   │       ├── dto/
 │   │       ├── entity/
+│   │       ├── exception/
 │   │       ├── repository/
 │   │       ├── service/
 │   │       └── controller/

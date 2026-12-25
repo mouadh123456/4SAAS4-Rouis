@@ -2,6 +2,7 @@ package tn.gestionprojets.backend.controller;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.gestionprojets.backend.dto.ProjetRequest;
 import tn.gestionprojets.backend.entity.Projet;
 import tn.gestionprojets.backend.service.IProjetService;
 
@@ -15,13 +16,13 @@ public class ProjetController {
     IProjetService projetService;
 
     @PostMapping("/add")
-    public Projet addProjet(@RequestBody Projet projet) {
-        return projetService.addProjet(projet);
+    public Projet addProjet(@RequestBody ProjetRequest request) {
+        return projetService.addProjet(request);
     }
 
     @PutMapping("/update")
-    public Projet updateProjet(@RequestBody Projet projet) {
-        return projetService.updateProjet(projet);
+    public Projet updateProjet(@RequestBody ProjetRequest request) {
+        return projetService.updateProjet(request);
     }
 
     @DeleteMapping("/delete/{id}")

@@ -2,6 +2,7 @@ package tn.gestionprojets.backend.controller;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.gestionprojets.backend.dto.EquipeRequest;
 import tn.gestionprojets.backend.entity.Equipe;
 import tn.gestionprojets.backend.service.IEquipeService;
 
@@ -15,13 +16,13 @@ public class EquipeController {
     IEquipeService equipeService;
 
     @PostMapping("/add")
-    public Equipe addEquipe(@RequestBody Equipe equipe) {
-        return equipeService.addEquipe(equipe);
+    public Equipe addEquipe(@RequestBody EquipeRequest request) {
+        return equipeService.addEquipe(request);
     }
 
     @PutMapping("/update")
-    public Equipe updateEquipe(@RequestBody Equipe equipe) {
-        return equipeService.updateEquipe(equipe);
+    public Equipe updateEquipe(@RequestBody EquipeRequest request) {
+        return equipeService.updateEquipe(request);
     }
 
     @DeleteMapping("/delete/{id}")
