@@ -67,6 +67,13 @@ public class ProjetDetailleServiceImpl implements IProjetDetailleService {
         projetDetaille.setTechnologie(request.technologie());
         projetDetaille.setCoutProvisoire(request.coutProvisoire());
         projetDetaille.setDateDebut(request.dateDebut());
+        projetDetaille.setProjet(request.projet() == null ? null : trouverProjet(request.projet().id()));
         return projetDetailleRepository.save(projetDetaille);
+    }
+
+    private Projet trouverProjet(Long id) {
+        return Optional.ofNullable(id)
+                .flatMap(projetRepository::findById)
+                .orElseThrow(() -> new RessourceIntrouvableException("Projet", id));
     }
 }

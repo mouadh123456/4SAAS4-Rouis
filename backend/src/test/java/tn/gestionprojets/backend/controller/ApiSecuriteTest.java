@@ -128,18 +128,25 @@ class ApiSecuriteTest {
     }
 
     @Test
-    void modifierUnProjetDetailleConserveSonProjet() throws Exception {
-        ajouter("/projet-detaille/add", "{\"description\":\"D\",\"technologie\":\"Java\",\"coutProvisoire\":10.5,\"dateDebut\":\"2026-12-25\"}")
+    void unProjetDetailleEnregistreSonProjetSansLeModifier() throws Exception {
+        Projet projet = projets.saveAndFlush(Projet.builder().sujet("Intact").build());
+        String lien = ",\"projet\":{\"id\":" + projet.getId() + ",\"sujet\":\"Pirate\"}}";
+
+        ajouter("/projet-detaille/add", "{\"description\":\"D\",\"coutProvisoire\":10.5,\"dateDebut\":\"2026-12-25\"" + lien)
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.coutProvisoire").value(10.5))
-                .andExpect(jsonPath("$.dateDebut").value("2026-12-25"));
+                .andExpect(jsonPath("$.dateDebut").value("2026-12-25"))
+                .andExpect(jsonPath("$.projet.id").value(projet.getId()))
+                .andExpect(jsonPath("$.projet.sujet").value("Intact"));
         ProjetDetaille detail = details.findAll().get(0);
-        detail.setProjet(projets.save(Projet.builder().sujet("P").build()));
-        details.saveAndFlush(detail);
 
-        modifier("/projet-detaille/update", "{\"id\":" + detail.getId() + ",\"description\":\"D2\",\"technologie\":\"Go\"}")
-                .andExpect(status().isOk()).andExpect(jsonPath("$.technologie").value("Go"));
+        modifier("/projet-detaille/update", "{\"id\":" + detail.getId() + ",\"technologie\":\"Go\"" + lien)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.technologie").value("Go"))
+                .andExpect(jsonPath("$.projet.id").value(projet.getId()));
 
-        assertNotNull(details.findById(detail.getId()).orElseThrow().getProjet());
+        modifier("/projet-detaille/update", "{\"id\":" + detail.getId() + ",\"technologie\":\"Go\"}")
+                .andExpect(status().isOk());
+        assertNull(details.findById(detail.getId()).orElseThrow().getProjet());
     }
 }
