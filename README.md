@@ -202,5 +202,5 @@ Checkout → Compile → Tests unitaires → Analyse SonarQube → Package → I
 
 ## 👤 Auteurs
 
-- Chaîne DevOps : Mouadh Rouis
+- Chaîne DevOps : Mouadh Rouis, classe 4SAAS4, ESPRIT
 - Application de départ : [Alaa RAMI](https://github.com/Alaa-Rami/DevOps-AppGestionDesProjets)
