@@ -1,10 +1,16 @@
 pipeline {
     agent any
 
+    options { disableConcurrentBuilds() }
+
+    // Verifie GitHub toutes les 2 minutes : un push lance le pipeline
+    triggers { pollSCM('H/2 * * * *') }
+
     environment {
         // Jenkins tourne avec Java 21, le projet se compile avec Java 17
         JAVA_HOME  = '/usr/lib/jvm/java-17-openjdk-amd64'
         IMAGE_NAME = 'mouadhrouis-4saas4-gestionprojets'
+        FRONT_NAME = 'mouadhrouis-4saas4-gestionprojets-frontend'
         IMAGE_TAG  = "${BUILD_NUMBER}"
         // Credentials a creer dans Jenkins :
         //   dockerhub   (Username with password : login + access token Docker Hub)
@@ -53,9 +59,10 @@ pipeline {
             }
         }
 
-        stage('Image Docker') {
+        stage('Images Docker') {
             steps {
                 sh 'docker build -t $DOCKERHUB_USER/$IMAGE_NAME:$IMAGE_TAG -t $DOCKERHUB_USER/$IMAGE_NAME:latest backend'
+                sh 'docker build -t $DOCKERHUB_USER/$FRONT_NAME:$IMAGE_TAG -t $DOCKERHUB_USER/$FRONT_NAME:latest frontend'
             }
         }
 
@@ -65,13 +72,21 @@ pipeline {
                     echo "$DOCKERHUB_PSW" | docker login -u "$DOCKERHUB_USR" --password-stdin
                     docker push $DOCKERHUB_USER/$IMAGE_NAME:$IMAGE_TAG
                     docker push $DOCKERHUB_USER/$IMAGE_NAME:latest
+                    docker push $DOCKERHUB_USER/$FRONT_NAME:$IMAGE_TAG
+                    docker push $DOCKERHUB_USER/$FRONT_NAME:latest
                 '''
             }
         }
 
-        stage('Deploiement') {
+        stage('Deploiement Docker Compose') {
             steps {
                 sh 'docker compose up -d --no-build'
+            }
+        }
+
+        stage('Deploiement Kubernetes') {
+            steps {
+                sh 'bash scripts/deploy-k8s.sh'
             }
         }
     }

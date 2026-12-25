@@ -20,6 +20,18 @@ echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc] https://pkg.jenkins.
 sudo apt-get update
 sudo apt-get install -y jenkins
 
+# Kubernetes local : kubectl et Minikube
+if ! command -v kubectl >/dev/null; then
+    V=$(curl -fsSL https://dl.k8s.io/release/stable.txt)
+    curl -fsSLo /tmp/kubectl "https://dl.k8s.io/release/$V/bin/linux/amd64/kubectl"
+    echo "$(curl -fsSL "https://dl.k8s.io/release/$V/bin/linux/amd64/kubectl.sha256")  /tmp/kubectl" | sha256sum -c -
+    sudo install -m 755 /tmp/kubectl /usr/local/bin/kubectl
+fi
+if ! command -v minikube >/dev/null; then
+    curl -fsSLo /tmp/minikube https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+    sudo install -m 755 /tmp/minikube /usr/local/bin/minikube
+fi
+
 # Autoriser Jenkins et l'utilisateur courant a utiliser Docker
 sudo usermod -aG docker jenkins
 sudo usermod -aG docker "$USER"
