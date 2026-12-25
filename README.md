@@ -227,3 +227,24 @@ pipeline {
 ## 👤 Auteur
 
 **ESPRIT — UP ASI**  
+---
+
+## 🔄 Chaîne DevOps (4SAAS4)
+
+`git push` → Jenkins → Maven et tests → SonarQube → images Docker → Docker Hub → Docker Compose et Kubernetes
+
+| Service | Adresse locale |
+|---|---|
+| Jenkins | http://localhost:8080 |
+| SonarQube | http://localhost:9000 |
+| Application (Docker Compose) | http://localhost:4200 |
+| Application (Kubernetes) | http://localhost:30080 |
+| API Spring | http://localhost:8089 |
+| Prometheus | http://localhost:9090 |
+| Grafana | http://localhost:3001 |
+
+- `Jenkinsfile` : étapes du pipeline
+- `docker-compose.yml` : application, Prometheus et Grafana
+- `docker-compose.sonar.yml` : SonarQube
+- `k8s/` : déploiement Kubernetes
+- `scripts/install-vm.sh` : installation des outils sur Ubuntu
