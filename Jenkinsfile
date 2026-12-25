@@ -2,6 +2,8 @@ pipeline {
     agent any
 
     environment {
+        // Jenkins tourne avec Java 21, le projet se compile avec Java 17
+        JAVA_HOME  = '/usr/lib/jvm/java-17-openjdk-amd64'
         IMAGE_NAME = 'mouadhrouis-4saas4-gestionprojets'
         IMAGE_TAG  = "${BUILD_NUMBER}"
         // Credentials a creer dans Jenkins :
