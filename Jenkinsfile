@@ -1,0 +1,82 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = 'mouadhrouis-4saas4-gestionprojets'
+        IMAGE_TAG  = "${BUILD_NUMBER}"
+        // Credentials a creer dans Jenkins :
+        //   dockerhub   (Username with password : login + access token Docker Hub)
+        //   sonar-token (Secret text)
+        DOCKERHUB      = credentials('dockerhub')
+        DOCKERHUB_USER = "${DOCKERHUB_USR}"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+                sh 'chmod +x backend/mvnw'
+            }
+        }
+
+        stage('Compile') {
+            steps {
+                dir('backend') { sh './mvnw -B clean compile' }
+            }
+        }
+
+        stage('Tests unitaires') {
+            steps {
+                dir('backend') { sh './mvnw -B test' }
+            }
+            post {
+                always { junit 'backend/target/surefire-reports/*.xml' }
+            }
+        }
+
+        stage('Analyse SonarQube') {
+            steps {
+                withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+                    dir('backend') {
+                        sh './mvnw -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.host.url=http://localhost:9000 -Dsonar.projectKey=gestionprojets'
+                    }
+                }
+            }
+        }
+
+        stage('Package') {
+            steps {
+                dir('backend') { sh './mvnw -B package -DskipTests' }
+                archiveArtifacts artifacts: 'backend/target/*.jar', fingerprint: true
+            }
+        }
+
+        stage('Image Docker') {
+            steps {
+                sh 'docker build -t $DOCKERHUB_USER/$IMAGE_NAME:$IMAGE_TAG -t $DOCKERHUB_USER/$IMAGE_NAME:latest backend'
+            }
+        }
+
+        stage('Push Docker Hub') {
+            steps {
+                sh '''
+                    echo "$DOCKERHUB_PSW" | docker login -u "$DOCKERHUB_USR" --password-stdin
+                    docker push $DOCKERHUB_USER/$IMAGE_NAME:$IMAGE_TAG
+                    docker push $DOCKERHUB_USER/$IMAGE_NAME:latest
+                '''
+            }
+        }
+
+        stage('Deploiement') {
+            steps {
+                sh 'docker compose up -d --no-build'
+            }
+        }
+    }
+
+    post {
+        always  { sh 'docker logout || true' }
+        success { echo 'Pipeline termine avec succes' }
+        failure { echo 'Echec du pipeline : voir la premiere etape en rouge' }
+    }
+}
